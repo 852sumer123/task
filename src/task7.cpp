@@ -2,37 +2,41 @@
 #include <string>
 using namespace std;
 
-// 1.定义父类 Person
+// 父类：人
 class Person {
 private:
-    string name; // 私有成员【封装】：类外面不能直接访问
+    string name; // 姓名，私有
 public:
-    Person(string n, int a):name(n),age(a){} // 构造函数：创建对象时自动调用，给成员变量赋值
+    // 构造函数，初始化名字和年龄
+    Person(string n, int a) : name(n), age(a) {}
     int age;
-    virtual void introduce(){ // virtual 虚函数，为了实现【多态】
+    // 获取名字
+    string getName(){
+        return name;
+    }
+    // 虚函数，用来多态
+    virtual void introduce() {
         cout << "我是" << name << "，" << age << "岁" << endl;
     }
 };
 
-// 2.子类 Student，公有继承 Person【继承】
-class Student : public Person{
+// 学生类，继承Person
+class Student : public Person {
 public:
-    string id;
-    // 子类构造函数，先调用父类构造
-    Student(string n, int a, string i):Person(n,a),id(i){}
-    // 重写父类的introduce函数
-    void introduce() override{
-        cout << "学生" << id << "：" << endl;
+    string id; // 学号
+    // 子类构造，先调用父类构造
+    Student(string n, int a, string i) : Person(n,a), id(i) {}
+    // 重写介绍函数
+    void introduce() override {
+        cout << "我是学生" << getName() << "，学号：" << id << "，" << age << "岁" << endl;
     }
 };
 
-int main(){
-    // 实例化父类对象
-    Person p("小明",18);
+int main() {
+    Person p("小明", 18);
     p.introduce();
 
-    // 实例化子类对象
-    Student s("小红",17,"2026001");
+    Student s("小红", 17, "2026001");
     s.introduce();
     return 0;
 }
